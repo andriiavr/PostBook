@@ -5,11 +5,17 @@ import { useEffect, useState } from "react";
 import { useLogin } from "../LoginContext";
 import { Loader } from "../Loader";
 import { FollowSuggestions } from "../FollowSuggestions/FollowSuggestions";
+import { useTheme } from "styled-components";
+import { MobileNavBar } from "../MobileNavBar/MobileNavBar";
 
 export const Layout = () => {
   const { online, checkLogin, checkServer } = useLogin();
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const theme = useTheme();
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia(`(max-width: ${theme.layout.mobile})`).matches,
+  );
 
   useEffect(() => {
     setIsLoading(true);
@@ -26,12 +32,19 @@ export const Layout = () => {
       .finally(() => setIsLoading(false));
   }, []);
 
+  useEffect(() => {
+    const media = window.matchMedia(`(max-width: ${theme.layout.mobile})`)
+    const handleChange = e => setIsMobile(e.mobile)
+    setIsMobile(media.matches)
+    media.addEventListener("change", handleChange)
+  }, [theme.layout.mobile])
+
   if (isLoading) return <Loader />;
   if (!online) return <Navigate to="/error" state={{ code: 503 }} />;
 
   return (
     <Wrapper>
-      <SideBar />
+      {isMobile ? <MobileNavBar /> : <SideBar />}
       <Content>
         <Outlet />
       </Content>

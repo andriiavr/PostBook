@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-height: 100vh;

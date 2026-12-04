@@ -30,6 +30,7 @@ export const Content = styled.main`
   width: 100%;
   justify-content: start;
   align-items: center;
+  padding-bottom: 80px;
 
   border-right: 1px solid ${({ theme }) => theme.colors.lines};
   border-left: 1px solid ${({ theme }) => theme.colors.lines};

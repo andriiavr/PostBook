@@ -13,6 +13,7 @@ export const Wrapper = styled.header`
   padding: 0 5px;
   gap: 24px;
   overflow-y: auto;
+  border-top: 1px #dfdfdf solid;
 
   @media screen and (max-width: ${({ theme }) => theme.layout.mobile}) {
     position: fixed;
@@ -95,5 +96,6 @@ export const ButtonWrapper = styled.div`
     margin: 0 0 16px;
     border-radius: 50px;
     background-color: #fff;
+    border: 1px #dfdfdf solid;
   }
 `;

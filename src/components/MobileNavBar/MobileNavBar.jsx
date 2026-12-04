@@ -1,8 +1,8 @@
 import { FiSearch, FiSettings, FiUser } from "react-icons/fi"
 import { GrHomeRounded } from "react-icons/gr"
-import { NavLink, useLocation } from "react-router-dom"
 import { useLogin } from "../LoginContext"
-import { MobileNav } from "./MobileNavBar.styled"
+import { MobileNav, Page } from "./MobileNavBar.styled"
+import { useLocation } from "react-router-dom"
 
 export const MobileNavBar = () => {
   const location = useLocation()
@@ -10,11 +10,11 @@ export const MobileNavBar = () => {
 
     return (
         <MobileNav>
-            <NavLink to="/" ><GrHomeRounded /></NavLink>
-            <NavLink to="/search" ><FiSearch /></NavLink>
-            <NavLink to="/" ><GrHomeRounded /></NavLink>
-            <NavLink to={!account.username ? `/login` : `/@${account.username}`} state={{from: location}} ><FiUser /></NavLink>
-            <NavLink to="/settings" ><FiSettings /></NavLink>
+            <Page to="/" ><GrHomeRounded /></Page>
+            <Page to="/search" ><FiSearch /></Page>
+            <Page to="/" ><GrHomeRounded /></Page>
+            <Page to={!account.username ? `/login` : `/@${account.username}`} state={{from: location}} ><FiUser /></Page>
+            <Page to="/settings" ><FiSettings /></Page>
         </MobileNav>
     )
 }

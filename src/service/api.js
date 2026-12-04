@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const baseURL = "http://192.168.0.187:3001/";
+const baseURL = "https://lpnmzgvf-3000.uks1.devtunnels.ms/";
 
 const api = axios.create({ baseURL });
 

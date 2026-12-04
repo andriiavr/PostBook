@@ -5,6 +5,11 @@ export const GlobalStyle = createGlobalStyle`
     box-sizing: border-box;
   }
 
+  html {
+    touch-action: pan-x pan-y;
+    min-height: 100%;
+  }
+
   body {
     margin: 0;
     font-family: "Manrope", sans-serif;

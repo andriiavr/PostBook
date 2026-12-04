@@ -44,7 +44,8 @@ export const Layout = () => {
 
   return (
     <Wrapper>
-      {isMobile ? <MobileNavBar /> : <SideBar />}
+      <SideBar />
+      {/* {isMobile ? <MobileNavBar /> : <SideBar />} */}
       <Content>
         <Outlet />
       </Content>
